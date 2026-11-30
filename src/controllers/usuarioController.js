@@ -1,18 +1,6 @@
 import { usuariosService } from '../services/usuarioSevices.js'
 
 class UsuariosController {
-  async store(req, res) {
-    const { nome, cpf, email } = req.body ?? {}
-
-    const usuarios = await usuariosService.cadastroUsuarios({
-      nome,
-      cpf,
-      email,
-    })
-
-    return res.status(201).json({ usuarios })
-  }
-
   async index(req, res) {
     const page = req.query.page || 1
     const usuarios = await usuariosService.listarUsuarios()

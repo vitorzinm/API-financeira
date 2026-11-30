@@ -24,12 +24,6 @@ class UsuariosService {
       throw new AppError('Não envie o ID no corpo da requisição.', 400)
   }
 
-  async cadastroUsuarios(usuarios) {
-    this.validarDados(usuarios)
-
-    return await usuariosRepository.insertUsuarios(usuarios)
-  }
-
   async listarUsuarios(page) {
     const limit = 10
     let offset = (page - 1) * limit

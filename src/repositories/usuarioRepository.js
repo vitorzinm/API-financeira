@@ -9,10 +9,6 @@ class UsuariosRepository {
     return await this.db('usuarios').where('id', id).first()
   }
 
-  async insertUsuarios(usuarios) {
-    return await this.db('usuarios').insert(usuarios)
-  }
-
   async listUsarios(page, limit, offset) {
     const movimentacoes = await this.db('movimentacoes')
       .select('*')
