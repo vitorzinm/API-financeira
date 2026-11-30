@@ -8,9 +8,8 @@ class MovimentacoesService {
       !/^\d+$/.test(String(id)) ||
       !Number.isSafeInteger(Number(id)) ||
       Number(id) <= 0
-    ) {
+    )
       throw new AppError(`Informe um ${campo} válido.`, 400)
-    }
 
     return Number(id)
   }
@@ -52,9 +51,8 @@ class MovimentacoesService {
       typeof dados !== 'object' ||
       Array.isArray(dados) ||
       Object.keys(dados).length === 0
-    ) {
+    )
       throw new AppError('É necessário fornecer dados válidos.', 400)
-    }
 
     const camposPermitidos = [
       'descricao',
@@ -68,9 +66,8 @@ class MovimentacoesService {
     if (cadastro) camposPermitidos.push('usuario_id')
 
     for (const campo of Object.keys(dados)) {
-      if (!camposPermitidos.includes(campo)) {
+      if (!camposPermitidos.includes(campo))
         throw new AppError(`Campo não permitido: ${campo}.`, 400)
-      }
     }
 
     if (cadastro) {
@@ -88,12 +85,11 @@ class MovimentacoesService {
         typeof dados.descricao !== 'string' ||
         !dados.descricao.trim() ||
         dados.descricao.trim().length > 255
-      ) {
+      )
         throw new AppError(
           'A descrição deve conter entre 1 e 255 caracteres.',
           400,
         )
-      }
 
       validado.descricao = dados.descricao.trim()
     }
@@ -106,29 +102,25 @@ class MovimentacoesService {
         !['number', 'string'].includes(typeof dados.valor) ||
         !/^\d{1,10}(\.\d{1,2})?$/.test(valor) ||
         Number(valor) <= 0
-      ) {
+      )
         throw new AppError(
           'O valor deve ser positivo, com até duas casas decimais e ponto como separador.',
           400,
         )
-      }
 
       validado.valor = Number(valor)
     }
 
-    if (Object.hasOwn(dados, 'data') && !this.dataValida(dados.data)) {
+    if (Object.hasOwn(dados, 'data') && !this.dataValida(dados.data))
       throw new AppError('Informe uma data válida no formato AAAA-MM-DD.', 400)
-    }
 
     for (const campo of ['receita', 'efetivado']) {
-      if (Object.hasOwn(dados, campo) && typeof dados[campo] !== 'boolean') {
+      if (Object.hasOwn(dados, campo) && typeof dados[campo] !== 'boolean')
         throw new AppError(`O campo ${campo} deve ser true ou false.`, 400)
-      }
     }
 
-    if (cadastro) {
+    if (cadastro)
       validado.usuario_id = this.validarId(dados.usuario_id, 'usuario_id')
-    }
 
     return validado
   }
@@ -140,11 +132,8 @@ class MovimentacoesService {
     for (const movimentacao of movimentacoes) {
       const centavos = Math.round(Number(movimentacao.valor) * 100)
 
-      if (Number(movimentacao.receita) === 1) {
-        entradaEmCentavos += centavos
-      } else {
-        saidaEmCentavos += centavos
-      }
+      if (Number(movimentacao.receita) === 1) entradaEmCentavos += centavos
+      else saidaEmCentavos += centavos
     }
 
     return {
@@ -170,9 +159,7 @@ class MovimentacoesService {
     const id = this.validarId(movimentacaoId, 'ID da movimentação')
     const movimentacao = await movimentacoesRepository.findMovimentacaoById(id)
 
-    if (!movimentacao) {
-      throw new AppError('Movimentação não encontrada.', 404)
-    }
+    if (!movimentacao) throw new AppError('Movimentação não encontrada.', 404)
 
     return movimentacao
   }
@@ -264,9 +251,8 @@ class MovimentacoesService {
     const quantidadeExcluida =
       await movimentacoesRepository.deleteMovimentacaoById(id, usuarioId)
 
-    if (quantidadeExcluida === 0) {
+    if (quantidadeExcluida === 0)
       throw new AppError('Movimentação não encontrada para este usuário.', 404)
-    }
 
     return quantidadeExcluida
   }

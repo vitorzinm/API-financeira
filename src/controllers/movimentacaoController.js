@@ -19,6 +19,7 @@ class MovimentacoesController {
     const movimentacaoId = await movimentacoesService.getMovimentacaoById(id)
     return res.status(200).json({ movimentacaoId })
   }
+
   async showByUserId(req, res) {
     const { usuario_id } = req.params
     const movimentacoes = await movimentacoesService.getUser(usuario_id)

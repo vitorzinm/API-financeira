@@ -5,9 +5,8 @@ class UsuariosService {
   validarId(id) {
     const numero = Number(id)
 
-    if (!Number.isSafeInteger(numero) || numero <= 0) {
+    if (!Number.isSafeInteger(numero) || numero <= 0)
       throw new AppError('Informe um ID válido.', 400)
-    }
 
     return numero
   }
@@ -18,13 +17,11 @@ class UsuariosService {
       typeof dados !== 'object' ||
       Array.isArray(dados) ||
       Object.keys(dados).length === 0
-    ) {
+    )
       throw new AppError('É necessário fornecer dados válidos.', 400)
-    }
 
-    if (Object.hasOwn(dados, 'id')) {
+    if (Object.hasOwn(dados, 'id'))
       throw new AppError('Não envie o ID no corpo da requisição.', 400)
-    }
   }
 
   async cadastroUsuarios(usuarios) {
@@ -49,9 +46,7 @@ class UsuariosService {
 
     const usuario = await usuariosRepository.buscarPorId(usuarioId)
 
-    if (!usuario) {
-      throw new AppError('Usuário não encontrado.', 404)
-    }
+    if (!usuario) throw new AppError('Usuário não encontrado.', 404)
 
     return await usuariosRepository.updateUsuarios(usuarioId, updates)
   }
@@ -62,9 +57,8 @@ class UsuariosService {
     const quantidadeExcluida =
       await usuariosRepository.deleteUsuarios(usuarioId)
 
-    if (quantidadeExcluida === 0) {
+    if (quantidadeExcluida === 0)
       throw new AppError('Usuário não encontrado.', 404)
-    }
 
     return quantidadeExcluida
   }
