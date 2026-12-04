@@ -30,8 +30,8 @@ class UsuariosService {
     return await usuariosRepository.listUsarios(page, limit, offset)
   }
 
-  async getUsuariosById(usuarios) {
-    return await usuariosRepository.listUsuariosById(usuarios)
+  async getUsuariosById(usuariosId) {
+    return await usuariosRepository.listUsuariosById(usuariosId)
   }
 
   async atualizarUsuarios(id, updates) {

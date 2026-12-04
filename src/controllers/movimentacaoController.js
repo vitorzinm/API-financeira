@@ -76,11 +76,9 @@ class MovimentacoesController {
 
   async update(req, res, next) {
     try {
-      const { id, usuario_id } = req.params
-
       const movimentacaoId = await movimentacoesService.atualizarMovimentacao(
-        id,
-        usuario_id,
+        req.params.id,
+        req.usuarioId,
         req.body,
       )
 
@@ -91,10 +89,9 @@ class MovimentacoesController {
   }
 
   async destroy(req, res) {
-    const { id, usuario_id } = req.params
     const movimentacaoId = await movimentacoesService.deletarMovimentacao(
-      id,
-      usuario_id,
+      req.params.id,
+      req.usuarioId,
     )
     return res.status(200).json({ movimentacaoId })
   }

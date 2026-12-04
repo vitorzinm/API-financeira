@@ -10,21 +10,17 @@ class UsuariosRepository {
   }
 
   async listUsarios(page, limit, offset) {
-    const movimentacoes = await this.db('movimentacoes')
-      .select('*')
+    const usuarios = await this.db('usuarios')
+      .select('id', 'nome')
+      .orderBy('id', 'asc')
       .limit(limit)
       .offset(offset)
 
-    return {
-      page,
-      limit,
-      offset,
-      movimentacoes,
-    }
+    return { page, limit, offset, usuarios }
   }
 
-  async listUsuariosById(usuarios) {
-    return await this.db('usuaios').select('usuarios', usuarios)
+  async listUsuariosById(usuariosId) {
+    return await this.db('usuarios').select('*').where('id', usuariosId).first()
   }
   async updateUsuarios(id, updates) {
     return await this.db('usuarios').where('id', id).update(updates)

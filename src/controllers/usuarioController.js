@@ -3,21 +3,19 @@ import { usuariosService } from '../services/usuarioSevices.js'
 class UsuariosController {
   async index(req, res) {
     const page = req.query.page || 1
-    const usuarios = await usuariosService.listarUsuarios()
-
-    return res.status(201).json({ usuarios })
+    const resultado = await usuariosService.listarUsuarios(page)
+    return res.status(200).json(resultado)
   }
 
   async show(req, res) {
-    const { id } = req.params
-    const usuarios = await usuariosService.getUsuariosById()
+    const usuarioId = await usuariosService.getUsuariosById(req.usuarioId)
 
-    return res.status(201).json({ usuarios })
+    return res.status(201).json({ usuarioId })
   }
 
   async update(req, res) {
     console.log('Controller acessado:', req.params)
-    const { id } = req.params
+    const id = req.usuarioId
     const { nome, cpf, email } = req.body ?? {}
 
     const usuarios = await usuariosService.atualizarUsuarios(id, {
@@ -30,7 +28,7 @@ class UsuariosController {
   }
 
   async delete(req, res) {
-    const { id } = req.params
+    const id = req.usuarioId
 
     const usuarios = await usuariosService.deletarUsuarios(id)
 

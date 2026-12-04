@@ -1,11 +1,12 @@
 import express from 'express'
 import { usuariosController as controller } from '../controllers/usuarioController.js'
+import { exigirToken } from '../middlewares/exigirToken.js'
 
 const router = express.Router()
 
-router.get('/', controller.index)
-router.get('/:id', controller.show)
-router.put('/:id', controller.update)
-router.delete('/:id', controller.delete)
+// router.get('/', controller.index)
+router.get('/', exigirToken, controller.show)
+router.put('/', exigirToken, controller.update)
+router.delete('/', exigirToken, controller.delete)
 
 export { router as usuarioRoutes }

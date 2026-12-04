@@ -11,3 +11,5 @@ export function up(knex) {
 export function down(knex) {
   return knex.schema.dropTableIfExists('usuarios')
 }
+
+// autenticação completa
