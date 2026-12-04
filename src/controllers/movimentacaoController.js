@@ -4,6 +4,7 @@ class MovimentacoesController {
   async store(req, res, next) {
     try {
       const movimentacao = await movimentacoesService.cadastroMovimentacao(
+        req.usuarioId,
         req.body,
       )
 
@@ -29,40 +30,44 @@ class MovimentacoesController {
   async index(req, res) {
     const page = req.query.page || 1
 
-    const movimentacoes = await movimentacoesService.getAllMovimentacoes(page)
+    const movimentacoes = await movimentacoesService.getAllMovimentacoes(
+      req.usuarioId,
+      page,
+    )
     return res.status(200).json({ movimentacoes })
   }
 
   async movimentacoesDeEntrada(req, res) {
-    const { usuario_id } = req.params
+    // const { usuario_id } = req.params
     const movimentacoesDeEntrada =
-      await movimentacoesService.movimentacoesDeEntrada(usuario_id)
+      await movimentacoesService.movimentacoesDeEntrada(req.usuarioId)
     return res.status(200).json({ movimentacoesDeEntrada })
   }
 
   async movimentacoesDeSaida(req, res) {
-    const { usuario_id } = req.params
+    // const { usuario_id } = req.params
     const movimentacoesDeSaida =
-      await movimentacoesService.movimentacoesDeSaida(usuario_id)
+      await movimentacoesService.movimentacoesDeSaida(req.usuarioId)
     return res.status(200).json({ movimentacoesDeSaida })
   }
 
   async extrato(req, res) {
-    const { usuario_id, dataInicio, dataFim } = req.query ?? {}
+    const { dataInicio, dataFim } = req.query ?? {}
+
     const extrato = await movimentacoesService.getExtrato(
-      usuario_id,
+      req.usuarioId,
       dataInicio,
       dataFim,
     )
-    console.log('Retorno do service:', extrato)
-    console.log(usuario_id, dataInicio, dataFim)
+
     return res.status(200).json({ extrato })
   }
 
   async extratoPendente(req, res) {
-    const { usuario_id, dataInicio, dataFim } = req.query ?? {}
+    const { dataInicio, dataFim } = req.query ?? {}
+
     const extratoPendente = await movimentacoesService.getExtratoPendente(
-      usuario_id,
+      req.usuarioId,
       dataInicio,
       dataFim,
     )

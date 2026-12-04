@@ -4,5 +4,6 @@ import { autenticacaoController as controller } from '../controllers/autenticaca
 const router = express.Router()
 
 router.post('/', controller.store)
+router.post('/login', controller.login)
 
 export { router as autenticaoRoutes }

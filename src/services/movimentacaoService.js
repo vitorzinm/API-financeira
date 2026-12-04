@@ -143,14 +143,20 @@ class MovimentacoesService {
     }
   }
 
-  async getAllMovimentacoes(page) {
+  async getAllMovimentacoes(usuarioId, page) {
+    const id = this.validarId(usuarioId, 'usuário')
+    const pagina = this.validarId(page, 'número de página')
     const limit = 10
-    let offset = (page - 1) * limit
-    return await movimentacoesRepository.listMovimentacoes(page, limit, offset)
+    const offset = (pagina - 1) * limit
+
+    return movimentacoesRepository.listMovimentacoes(id, pagina, limit, offset)
   }
 
-  async cadastroMovimentacao(movimentacao) {
-    const dados = this.validarDados(movimentacao, true)
+  async cadastroMovimentacao(usuarioId, movimentacao) {
+    const dados = this.validarDados(
+      { ...movimentacao, usuario_id: usuarioId },
+      true,
+    )
 
     return await movimentacoesRepository.insertMovimentacao(dados)
   }
@@ -164,26 +170,26 @@ class MovimentacoesService {
     return movimentacao
   }
 
-  async getUser(usuario_id) {
-    const id = this.validarId(usuario_id, 'usuario_id')
+  async getUser(usuarioId) {
+    const id = this.validarId(usuarioId, 'usuarioId')
 
     return await movimentacoesRepository.listMovimentacaoesOfUser(id)
   }
 
-  async movimentacoesDeEntrada(usuario_id) {
-    const id = this.validarId(usuario_id, 'usuario_id')
+  async movimentacoesDeEntrada(usuarioId) {
+    const id = this.validarId(usuarioId, 'usuarioId')
 
     return await movimentacoesRepository.listMovimentacoesDeEntrada(id)
   }
 
-  async movimentacoesDeSaida(usuario_id) {
-    const id = this.validarId(usuario_id, 'usuario_id')
+  async movimentacoesDeSaida(usuarioId) {
+    const id = this.validarId(usuarioId, 'usuarioId')
 
     return await movimentacoesRepository.listMovimentacoesDeSaida(id)
   }
 
-  async getExtrato(usuario_id, dataInicio, dataFim) {
-    const id = this.validarId(usuario_id, 'usuario_id')
+  async getExtrato(usuarioId, dataInicio, dataFim) {
+    const id = this.validarId(usuarioId, 'usuarioId')
     const periodo = this.validarPeriodo(dataInicio, dataFim)
 
     const extrato = await movimentacoesRepository.listExtrato(

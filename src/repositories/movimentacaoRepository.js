@@ -16,18 +16,14 @@ class MovimentacoesRepository {
       .first()
   }
 
-  async listMovimentacoes(page, limit, offset) {
+  async listMovimentacoes(usuarioId, page, limit, offset) {
     const movimentacoes = await this.db('movimentacoes')
-      .select('*')
+      .where('usuario_id', usuarioId)
+      .orderBy('id', 'desc')
       .limit(limit)
       .offset(offset)
 
-    return {
-      page,
-      limit,
-      offset,
-      movimentacoes,
-    }
+    return { page, limit, offset, movimentacoes }
   }
 
   async listMovimentacaoesOfUser(movimentacoes) {
@@ -36,45 +32,45 @@ class MovimentacoesRepository {
       .where('usuario_id', movimentacoes)
   }
 
-  async listMovimentacoesDeEntrada(movimentacoes) {
+  async listMovimentacoesDeEntrada(usuarioId) {
     return await this.db('movimentacoes')
-      .where('usuario_id', movimentacoes)
+      .where('usuario_id', usuarioId)
       .where('receita', true)
       .select('*')
   }
 
-  async listMovimentacoesDeSaida(movimentacoes) {
+  async listMovimentacoesDeSaida(usuarioId) {
     return await this.db('movimentacoes')
-      .where('usuario_id', movimentacoes)
+      .where('usuario_id', usuarioId)
       .where('receita', false)
       .select('*')
   }
 
-  async listExtrato(usuario_id, dataInicio, dataFim) {
+  async listExtrato(usuarioId, dataInicio, dataFim) {
     return await this.db('movimentacoes')
-      .where('usuario_id', usuario_id)
+      .where('usuario_id', usuarioId)
       .whereBetween('data', [dataInicio, dataFim])
   }
 
-  async listExtratoPendente(usuario_id, dataInicio, dataFim) {
+  async listExtratoPendente(usuarioId, dataInicio, dataFim) {
     return this.db('movimentacoes')
       .where('efetivado', false)
-      .andWhere('usuario_id', usuario_id)
+      .andWhere('usuario_id', usuarioId)
       .whereBetween('data', [dataInicio, dataFim])
       .select('receita', 'valor')
   }
 
-  async updateMovimentacaoById(movimentacaoId, usuario_id, updates) {
+  async updateMovimentacaoById(movimentacaoId, usuarioId, updates) {
     return await this.db('movimentacoes')
       .where('id', movimentacaoId)
-      .where('usuario_id', usuario_id)
+      .where('usuario_id', usuarioId)
       .update(updates)
   }
 
-  async deleteMovimentacaoById(movimentacaoId, usuario_id) {
+  async deleteMovimentacaoById(movimentacaoId, usuarioId) {
     return await this.db('movimentacoes')
       .where('id', movimentacaoId)
-      .where('usuario_id', usuario_id)
+      .where('usuario_id', usuarioId)
       .del()
   }
 }

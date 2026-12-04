@@ -8,7 +8,10 @@ class AutenticacaoRepository {
     delete usuario.confirmacaoSenha
     return await this.db('usuarios').insert(usuario)
   }
-}
 
-const autenticacaoRepository = new AutenticacaoRepository()
+  async buscarPorEmail(email) {
+    return this.db('usuarios').where({ email }).first()
+  }
+}
+const autenticacaoRepository = new AutenticacaoRepository(db)
 export { autenticacaoRepository }

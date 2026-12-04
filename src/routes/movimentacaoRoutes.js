@@ -2,21 +2,27 @@ import express from 'express'
 const router = express.Router()
 
 import { movimentacoesController as controller } from '../controllers/movimentacaoController.js'
+import { exigirToken } from '../middlewares/exigirToken.js'
 
-router.post('/', controller.store) //aplicado a integração com tabela usuarios
-router.get('/', controller.index)
+router.post('/', exigirToken, controller.store)
+router.get('/', exigirToken, controller.index)
 
 router.get(
   '/movimentacoesDeEntrada/:usuario_id',
+  exigirToken,
   controller.movimentacoesDeEntrada,
-) //aplicado a integração com tabela usuarios
+)
 
-router.get('/movimentacoesDeSaida/:usuario_id', controller.movimentacoesDeSaida) //aplicado a integração com tabela usuarios
-router.get('/extrato', controller.extrato) //aplicado a integração com tabela usuarios
-router.get('/extratoPendente', controller.extratoPendente) //aplicado a integração com tabela usuarios
-router.get('/:id', controller.showByMovimentacaoId)
-router.get('/usuario/:usuario_id', controller.showByUserId) //aplicado a integração com tabela usuarios
-router.put('/:id/:usuario_id', controller.update) //aplicado a integração com tabela usuarios
-router.delete('/:id/:usuario_id', controller.destroy) //aplicado a integração com tabela usuarios
+router.get(
+  '/movimentacoesDeSaida/:usuario_id',
+  exigirToken,
+  controller.movimentacoesDeSaida,
+)
+router.get('/extrato', exigirToken, controller.extrato)
+router.get('/extratoPendente', exigirToken, controller.extratoPendente)
+router.get('/:id', exigirToken, controller.showByMovimentacaoId)
+router.get('/usuario/:usuario_id', exigirToken, controller.showByUserId)
+router.put('/:id/:usuario_id', exigirToken, controller.update)
+router.delete('/:id/:usuario_id', exigirToken, controller.destroy)
 
 export { router as movimentacaoRoutes }
