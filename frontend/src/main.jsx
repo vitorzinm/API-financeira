@@ -1,8 +1,9 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
-import App from "./pages/asuario/App.jsx"; // Sua página de Cadastro
-import Login from "./pages/autenticacao/login.jsx"; // Sua nova página de Login (exemplo)
+import App from "./pages/asuario/App.jsx";
+import Login from "./pages/autenticacao/login.jsx";
+import Menu from "./pages/menu/menu.jsx";
 
 const caminho = window.location.pathname;
 
@@ -16,6 +17,8 @@ if (caminho === "/") {
     pagina = <App />;
   } else if (caminho === "/login" || caminho === "/login/") {
     pagina = <Login />;
+  } else if (caminho === "/menu" || caminho === "/menu/") {
+    pagina = <Menu />;
   }
 
   createRoot(document.getElementById("root")).render(
