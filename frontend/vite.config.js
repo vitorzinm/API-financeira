@@ -7,6 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/autenticacao": "http://localhost:3000",
+      "/movimentacoes": "http://localhost:3000",
     },
   },
 });
