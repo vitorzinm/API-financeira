@@ -38,7 +38,7 @@ function App() {
   }
   return (
     <section id="center">
-      <form id="loginBox" onSubmit={cadastrar}>
+      <form id="cadastroBox" onSubmit={cadastrar}>
         <img className="imagemCadastro" src={imagemCadastro} alt="" />
 
         <div className="infos">

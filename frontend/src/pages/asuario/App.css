@@ -20,7 +20,7 @@ a {
   background: #242523;
 }
 
-#loginBox {
+#cadastroBox {
   --recuo: clamp(18px, 5vw, 24px);
   display: flex;
   flex-direction: column;
@@ -35,7 +35,7 @@ a {
   padding: 0 0 var(--recuo);
   border-radius: 16px;
 }
-#loginBox .infos {
+#cadastroBox .infos {
   width: 100%;
   max-width: calc(100% - var(--recuo) - var(--recuo));
   text-align: left;
@@ -48,7 +48,7 @@ a {
   object-fit: cover;
 }
 
-#loginBox h3 {
+#cadastroBox h3 {
   color: inherit;
   margin: 20px 0 4px;
   font-size: 24px;
@@ -56,13 +56,13 @@ a {
   letter-spacing: -0.6px;
 }
 
-#loginBox p {
+#cadastroBox p {
   margin: 0 0 8px;
   color: #b0aea5;
 }
 
-#loginBox input,
-#loginBox .counter {
+#cadastroBox input,
+#cadastroBox .counter {
   box-sizing: border-box;
   width: 100%;
   max-width: calc(100% - var(--recuo) - var(--recuo));
@@ -70,7 +70,7 @@ a {
   font: inherit;
 }
 
-#loginBox input {
+#cadastroBox input {
   margin: 10px 0;
   padding: 10px;
   border: 1px solid #646760;
@@ -79,12 +79,12 @@ a {
   color: #e4e0d6;
 }
 
-#loginBox input::placeholder {
+#cadastroBox input::placeholder {
   color: #b0aea5;
   opacity: 1;
 }
 
-#loginBox .counter {
+#cadastroBox .counter {
   justify-content: center;
   align-items: center;
   margin-top: 10px;
