@@ -2,7 +2,7 @@
   "name": "api-finaceira",
   "version": "1.0.0",
   "description": "API financeira para gerenciamento de transações",
-  "main": "app.js",
+  "main": "src/app.js",
   "scripts": {
     "start": "node src/app.js",
     "dev": "nodemon src/app.js",

@@ -28,12 +28,20 @@ class AutenticacaoService {
 
     const senhaHash = await bcrypt.hash(senha, 12)
 
-    return autenticacaoRepository.insertUsuarios({
-      nome: nome.trim(),
-      cpf: cpf.trim(),
-      email: email.trim(),
-      senha: senhaHash,
-    })
+    try {
+      return await autenticacaoRepository.insertUsuarios({
+        nome: nome.trim(),
+        cpf: cpf.trim(),
+        email: email.trim(),
+        senha: senhaHash,
+      })
+    } catch (erro) {
+      if (erro.code === 'ER_DUP_ENTRY') {
+        throw new AppError('Já existe um cadastro com esses dados.', 409)
+      }
+
+      throw erro
+    }
   }
 
   async login({ email, senha }) {
