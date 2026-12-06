@@ -1,0 +1,108 @@
+body {
+  background: #242523;
+}
+
+body #root {
+  width: 100%;
+  border: 0;
+}
+a {
+  color: #a6b39b;
+  text-decoration: none;
+  font-size: 14px;
+  margin-top: 10px;
+}
+#center {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  padding: 32px 16px;
+  background: #242523;
+}
+
+#loginBox {
+  --recuo: clamp(18px, 5vw, 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: min(100%, 420px);
+  overflow: hidden;
+  color-scheme: dark;
+  color: #e4e0d6;
+  background: #30312e;
+  border: 1px solid #50524c;
+  padding: 0 0 var(--recuo);
+  border-radius: 16px;
+}
+#loginBox .infos {
+  width: 100%;
+  max-width: calc(100% - var(--recuo) - var(--recuo));
+  text-align: left;
+}
+.imagemLogin {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 327 / 179;
+  object-fit: cover;
+}
+
+#loginBox h3 {
+  color: inherit;
+  margin: 20px 0 4px;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+}
+
+#loginBox p {
+  margin: 0 0 8px;
+  color: #b0aea5;
+}
+
+#loginBox input,
+#loginBox .bntLogar {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(100% - var(--recuo) - var(--recuo));
+  min-height: 44px;
+  font: inherit;
+}
+
+#loginBox input {
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px solid #646760;
+  border-radius: 5px;
+  background: #242523;
+  color: #e4e0d6;
+}
+
+#loginBox input::placeholder {
+  color: #b0aea5;
+  opacity: 1;
+}
+
+#loginBox .bntLogar {
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 5px;
+  background: #a6b39b;
+  color: #242523;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#loginBox .bntLogar:hover {
+  background: #b8c4ad;
+}
+
+#loginBox input:focus-visible,
+#loginBox .bntLogar:focus-visible {
+  outline: 2px solid #8ea6bc;
+  outline-offset: 2px;
+}
