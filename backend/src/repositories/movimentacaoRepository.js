@@ -73,7 +73,40 @@ class MovimentacoesRepository {
       .where('usuario_id', usuarioId)
       .del()
   }
-}
+  async pesquisaMovimentacao(
+    usuarioId,
+    descricao,
+    valorMin,
+    valorMax,
+    receita,
+    efetivada,
+    dataInicio,
+    dataFim,
+  ) {
+    const query = this.db('movimentacoes').where('usuario_id', usuarioId)
 
+    if (descricao !== undefined) {
+      query.where('descricao', 'like', `%${descricao}%`)
+    }
+
+    if (valorMin !== undefined && valorMax !== undefined) {
+      query.whereBetween('valor', [Number(valorMin), Number(valorMax)])
+    }
+
+    if (receita !== undefined) {
+      query.where('receita', receita === 'true')
+    }
+
+    if (efetivada !== undefined) {
+      query.where('efetivado', efetivada === 'true')
+    }
+
+    if (dataInicio && dataFim) {
+      query.whereBetween('data', [dataInicio, dataFim])
+    }
+
+    return await query.select('*')
+  }
+}
 const movimentacoesRepository = new MovimentacoesRepository(db)
 export { movimentacoesRepository }

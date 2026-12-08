@@ -262,6 +262,32 @@ class MovimentacoesService {
 
     return quantidadeExcluida
   }
+  async pesquisaMovimentacao(
+    usuarioId,
+    descricao,
+    valorMin,
+    valorMax,
+    receita,
+    efetivada,
+    dataInicio,
+    dataFim,
+  ) {
+    const id = this.validarId(usuarioId, 'usuarioId')
+    const periodo = this.validarPeriodo(dataInicio, dataFim)
+
+    const movimentacoes = await movimentacoesRepository.pesquisaMovimentacao(
+      id,
+      descricao,
+      valorMin,
+      valorMax,
+      receita,
+      efetivada,
+      periodo.dataInicio,
+      periodo.dataFim,
+    )
+
+    return movimentacoes // Faltava esta linha
+  }
 }
 
 const movimentacoesService = new MovimentacoesService()

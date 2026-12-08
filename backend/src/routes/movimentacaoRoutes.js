@@ -13,6 +13,8 @@ router.get(
   controller.movimentacoesDeEntrada,
 )
 
+router.get('/pesquisa', exigirToken, controller.pesquisa)
+
 router.get(
   '/movimentacoesDeSaida',
   exigirToken,

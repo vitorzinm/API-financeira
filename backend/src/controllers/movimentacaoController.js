@@ -36,16 +36,37 @@ class MovimentacoesController {
     )
     return res.status(200).json({ movimentacoes })
   }
+  async pesquisa(req, res) {
+    const {
+      descricao,
+      valorMin,
+      valorMax,
+      receita,
+      efetivada,
+      dataInicio,
+      dataFim,
+    } = req.query ?? {}
+
+    const movimentacoes = await movimentacoesService.pesquisaMovimentacao(
+      req.usuarioId,
+      descricao,
+      valorMin,
+      valorMax,
+      receita,
+      efetivada,
+      dataInicio,
+      dataFim,
+    )
+    return res.status(200).json({ movimentacoes })
+  }
 
   async movimentacoesDeEntrada(req, res) {
-    // const { usuario_id } = req.params
     const movimentacoesDeEntrada =
       await movimentacoesService.movimentacoesDeEntrada(req.usuarioId)
     return res.status(200).json({ movimentacoesDeEntrada })
   }
 
   async movimentacoesDeSaida(req, res) {
-    // const { usuario_id } = req.params
     const movimentacoesDeSaida =
       await movimentacoesService.movimentacoesDeSaida(req.usuarioId)
     return res.status(200).json({ movimentacoesDeSaida })
