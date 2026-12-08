@@ -106,12 +106,12 @@ body:has(#configuracoes:target) .menu-lateral a[href="#configuracoes"] {
   padding: clamp(24px, 5vw, 64px);
 }
 
-.conteudo-principal > section {
+.conteudo-principal > section:not([popover]) {
   display: none;
 }
 
 .conteudo-principal > #movimentacoes,
-.conteudo-principal > section:target {
+.conteudo-principal > section:not([popover]):target {
   display: block;
 }
 
@@ -155,7 +155,7 @@ body:has(#configuracoes:target) .menu-lateral a[href="#configuracoes"] {
 }
 
 #movimentacoes > header button,
-#nova-movimentacao > button:first-of-type,
+:is(#nova-movimentacao, #put-movimentacao) > button:first-of-type,
 #perfil button {
   background: var(--sálvia);
   color: #242523;
@@ -284,8 +284,8 @@ body:has(#configuracoes:target) .menu-lateral a[href="#configuracoes"] {
   color: var(--excluir);
 }
 
-/* Janela de nova movimentação */
-#nova-movimentacao {
+/* Janelas de cadastro e edição de movimentações */
+:is(#nova-movimentacao, #put-movimentacao) {
   width: min(420px, calc(100% - 32px));
   max-height: 85svh;
   overflow-y: auto;
@@ -296,15 +296,15 @@ body:has(#configuracoes:target) .menu-lateral a[href="#configuracoes"] {
   color: var(--texto);
 }
 
-#nova-movimentacao::backdrop {
+:is(#nova-movimentacao, #put-movimentacao)::backdrop {
   background: rgb(12 14 12 / 65%);
 }
 
-#nova-movimentacao h2 {
+:is(#nova-movimentacao, #put-movimentacao) h2 {
   font-size: 24px;
 }
 
-#nova-movimentacao > button {
+:is(#nova-movimentacao, #put-movimentacao) > button {
   margin-top: 16px;
 }
 
