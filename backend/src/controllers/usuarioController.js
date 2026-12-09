@@ -26,7 +26,17 @@ class UsuariosController {
 
     return res.status(200).json({ usuarios })
   }
+  async updateSenha(req, res) {
+    const usuarioId = req.usuarioId
+    const { senhaAtual, confirmacaoSenha, novaSenha } = req.body ?? {}
 
+    const usuarios = await usuariosService.atualizarSenha(usuarioId, {
+      senhaAtual,
+      confirmacaoSenha,
+      novaSenha,
+    })
+    return res.status(200).json({ usuarios })
+  }
   async delete(req, res) {
     const id = req.usuarioId
 

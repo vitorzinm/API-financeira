@@ -2,6 +2,7 @@ import bcrypt from 'bcryptjs'
 import { autenticacaoRepository } from '../repositories/autenticacaoRepository.js'
 import { gerarToken } from './tokenService.js'
 import AppError from '../errors/AppError.js'
+import { erroGravacaoUsuario } from './usuarioSevices.js'
 
 class AutenticacaoService {
   async cadastroUsuarios(usuario) {
@@ -36,11 +37,7 @@ class AutenticacaoService {
         senha: senhaHash,
       })
     } catch (erro) {
-      if (erro.code === 'ER_DUP_ENTRY') {
-        throw new AppError('Já existe um cadastro com esses dados.', 409)
-      }
-
-      throw erro
+      throw await erroGravacaoUsuario(erro, email.trim())
     }
   }
 

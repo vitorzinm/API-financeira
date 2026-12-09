@@ -1,5 +1,20 @@
 import AppError from '../errors/AppError.js'
 import { usuariosRepository } from '../repositories/usuarioRepository.js'
+import { autenticacaoRepository } from '../repositories/autenticacaoRepository.js'
+import bcrypt from 'bcryptjs'
+
+export async function erroGravacaoUsuario(erro, email, usuarioId) {
+  if (erro.code !== 'ER_DUP_ENTRY') return erro
+
+  if (email) {
+    const titular = await autenticacaoRepository.buscarPorEmail(email)
+    if (titular && Number(titular.id) !== usuarioId) {
+      return new AppError('Este e-mail já está em uso.', 409)
+    }
+  }
+
+  return new AppError('Já existe um cadastro com esses dados.', 409)
+}
 
 class UsuariosService {
   validarId(id) {
@@ -42,7 +57,52 @@ class UsuariosService {
 
     if (!usuario) throw new AppError('Usuário não encontrado.', 404)
 
-    return await usuariosRepository.updateUsuarios(usuarioId, updates)
+    if (typeof updates.email === 'string') updates.email = updates.email.trim()
+
+    try {
+      return await usuariosRepository.updateUsuarios(usuarioId, updates)
+    } catch (erro) {
+      throw await erroGravacaoUsuario(erro, updates.email, usuarioId)
+    }
+  }
+
+  async atualizarSenha(usuarioId, { senhaAtual, confirmacaoSenha, novaSenha }) {
+    if (
+      ![senhaAtual, confirmacaoSenha, novaSenha].every(
+        valor => typeof valor === 'string' && valor.trim().length > 0,
+      )
+    ) {
+      throw new AppError('Preencha todos os campos de senha.', 400)
+    }
+
+    if (novaSenha !== confirmacaoSenha) {
+      throw new AppError('A nova senha e a confirmação estão diferentes.', 400)
+    }
+
+    if (
+      Buffer.byteLength(senhaAtual, 'utf8') > 72 ||
+      Buffer.byteLength(novaSenha, 'utf8') > 72
+    ) {
+      throw new AppError('A senha deve ter no máximo 72 bytes.', 400)
+    }
+
+    const usuario = await usuariosRepository.buscarSenha(usuarioId)
+
+    if (!usuario) {
+      throw new AppError('Usuário não encontrado.', 404)
+    }
+
+    const senhaCorreta = await bcrypt.compare(senhaAtual, usuario.senha)
+
+    if (!senhaCorreta) {
+      throw new AppError('Senha atual incorreta.', 400)
+    }
+
+    const senhaHash = await bcrypt.hash(novaSenha, 12)
+
+    await usuariosRepository.updateSenha(usuarioId, senhaHash)
+
+    return { message: 'Senha atualizada com sucesso.' }
   }
 
   async deletarUsuarios(id) {

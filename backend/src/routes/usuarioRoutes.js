@@ -7,6 +7,7 @@ const router = express.Router()
 // router.get('/', controller.index)
 router.get('/', exigirToken, controller.show)
 router.put('/', exigirToken, controller.update)
+router.put('/senha', exigirToken, controller.updateSenha)
 router.delete('/', exigirToken, controller.delete)
 
 export { router as usuarioRoutes }

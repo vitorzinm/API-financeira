@@ -29,6 +29,19 @@ class UsuariosRepository {
     console.log('repository')
     return await this.db('usuarios').where('id', id).del()
   }
+
+  async buscarSenha(usuarioId) {
+    return await this.db('usuarios')
+      .select('senha')
+      .where('id', usuarioId)
+      .first()
+  }
+
+  async updateSenha(usuarioId, senhaHash) {
+    return await this.db('usuarios')
+      .where('id', usuarioId)
+      .update('senha', senhaHash)
+  }
 }
 const usuariosRepository = new UsuariosRepository(db)
 export { usuariosRepository }
