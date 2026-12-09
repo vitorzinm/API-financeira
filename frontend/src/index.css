@@ -1,4 +1,5 @@
 :root {
+  --borda-lateral: 3px solid var(--azul, #8ea6bc);
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;

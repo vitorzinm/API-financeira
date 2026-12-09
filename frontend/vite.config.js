@@ -8,6 +8,7 @@ export default defineConfig({
     proxy: {
       "/autenticacao": "http://localhost:3000",
       "/movimentacoes": "http://localhost:3000",
+      "/usuarios": "http://localhost:3000",
     },
   },
 });
