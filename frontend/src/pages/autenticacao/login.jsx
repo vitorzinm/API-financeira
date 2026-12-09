@@ -42,9 +42,6 @@ export default function LoginPage() {
     <div id="center">
       <form id="loginBox" onSubmit={login}>
         <img className="imagemLogin" src={imagemLogin} alt="" />
-        <div className="infos">
-          <h3>Login</h3>
-        </div>
         <input name="email" type="email" placeholder="Email" required />
         <input name="senha" type="password" placeholder="Senha" required />
         <button type="submit" className="bntLogar">

@@ -1,0 +1,11 @@
+#configuracoes {
+  max-width: 580px;
+}
+
+#configuracoes label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 4px 20px 4px 0;
+  cursor: pointer;
+}
