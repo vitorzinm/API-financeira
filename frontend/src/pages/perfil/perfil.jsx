@@ -1,10 +1,17 @@
 import "./perfil.css";
 import { useEffect, useState } from "react";
+import logout from "../../assets/logout.png";
 
 export default function Perfil() {
   const [mensagemaAtualizacao, setMensagemAtualizacao] = useState("");
   const [mensagemaAtualizacaoSenha, setMensagemAtualizacaoSenha] = useState("");
   const [salvandoSenha, setSalvandoSenha] = useState(false);
+
+  function logout(evento) {
+    evento.preventDefault();
+    sessionStorage.removeItem("token");
+    window.location.href = "/login";
+  }
 
   const token = sessionStorage.getItem("token");
   async function putSenha(evento) {
@@ -185,6 +192,9 @@ export default function Perfil() {
           <p role="status">{mensagemaAtualizacaoSenha}</p>
         </form>
       </details>
+      <form onSubmit={logout}>
+        <button type="submit">➜]</button>
+      </form>
     </section>
   );
 }
