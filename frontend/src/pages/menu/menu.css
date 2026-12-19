@@ -84,12 +84,31 @@
   margin-top: 16px;
 }
 @media (max-width: 760px) {
-
   #movimentacoes {
     overflow-x: auto;
   }
 
+  #movimentacoes > header {
+    align-items: stretch;
+  }
+
   #movimentacoes table {
     min-width: 600px;
+  }
+
+  :is(#nova-movimentacao, #put-movimentacao) {
+    box-sizing: border-box;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  #movimentacoes > header {
+    flex-direction: column;
+  }
+
+  #movimentacoes .paginacao {
+    flex-wrap: wrap;
+    gap: 8px;
   }
 }

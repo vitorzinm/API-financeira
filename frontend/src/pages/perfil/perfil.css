@@ -48,6 +48,11 @@
 
 @media (max-width: 480px) {
   .resumo-perfil {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  #perfil button {
+    width: 100%;
   }
 }

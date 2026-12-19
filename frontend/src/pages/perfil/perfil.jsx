@@ -31,7 +31,9 @@ export default function Perfil() {
       });
       if (!resposta.ok) {
         const erro = await resposta.json();
-        setMensagemAtualizacao(erro.message || "Não foi possível atualizar.");
+        setMensagemAtualizacaoSenha(
+          erro.message || "Não foi possível atualizar.",
+        );
         return;
       }
 
@@ -67,7 +69,7 @@ export default function Perfil() {
 
       formulario.reset();
       window.location.href = "http://localhost:5173/perfil";
-      setMensagemAtualizacao("Usuário atualizado com sucesso!");
+      setMensagemAtualizacao("Senha atualizada com sucesso!");
     } catch {
       setMensagemAtualizacao("Não foi possível conectar à API.");
     }
